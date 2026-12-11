@@ -13,6 +13,23 @@ Installation of a Docker server.
     - role: ansible-docker-installation
 ```
 
+## Variables
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `docker_daemon_json` | `daemon.json` (this role's `files/`) | `daemon.json` to install; a path from the playbook for a host-specific one |
+| `docker_restart_always` | `true` | Restart Docker on every run (behaviour up to 2.2). `false`: only when `daemon.json` changed |
+
+Without these variables the role behaves exactly like version 2.2.
+
+```yaml
+- include_role:
+    name: ansible-docker-installation
+  vars:
+    docker_daemon_json: "{{ playbook_dir }}/../files/docker-scw/daemon.json"
+    docker_restart_always: false
+```
+
 ## AWS IAM Role
 
 In order for an AWS EC2 instance to be able to access AWS ECR, an IAM role must be attached to the EC2 instance to grant access.

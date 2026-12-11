@@ -1,0 +1,7 @@
+---
+# daemon.json to install: a file of this role (files/) or a path from the playbook.
+docker_daemon_json: daemon.json
+
+# Restart Docker on every run, as up to version 2.2. false: only when daemon.json changed
+# (no downtime of the containers on a run without changes).
+docker_restart_always: true

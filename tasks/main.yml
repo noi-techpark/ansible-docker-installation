@@ -54,13 +54,15 @@
 
 - name: Adjust Docker logging strategy
   copy:
-    src: daemon.json
+    src: "{{ docker_daemon_json }}"
     dest: /etc/docker/daemon.json
+  register: docker_daemon_json_copy
 
 - name: Restart the Docker daemon
   service:
     name: docker
     state: restarted
+  when: docker_restart_always | bool or docker_daemon_json_copy.changed
 
 - name: Create /var/docker folder
   file:
